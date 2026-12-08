@@ -1,4 +1,24 @@
 {
   "key.chrissi-nightvision.toggle": "Toggle Night Vision",
-  "category.chrissi-night-vision": "chrissi's Night Vision"
+  "message.chrissi-nightvision.toggle": "Night Vision: %s",
+  "message.chrissi-nightvision.on": "ON",
+  "message.chrissi-nightvision.off": "OFF",
+  "screen.chrissi-nightvision.config.title": "Night Vision Config",
+  "screen.chrissi-nightvision.config.presets": "Presets",
+  "screen.chrissi-nightvision.config.preset.default": "Default",
+  "screen.chrissi-nightvision.config.preset.default.tooltip": "Resets all settings below to their default values.",
+  "screen.chrissi-nightvision.config.preset.subtle": "Subtle",
+  "screen.chrissi-nightvision.config.preset.subtle.tooltip": "Turns off the status icon and toggle message, keeps the sound.",
+  "screen.chrissi-nightvision.config.reset_on_death": "Reset on Death",
+  "screen.chrissi-nightvision.config.reset_on_death.tooltip": "Turns Night Vision off automatically when you die.",
+  "screen.chrissi-nightvision.config.play_sound": "Play Sound",
+  "screen.chrissi-nightvision.config.play_sound.tooltip": "Plays a sound whenever you toggle Night Vision.",
+  "screen.chrissi-nightvision.config.show_status_effect": "Show Status Effect Icon",
+  "screen.chrissi-nightvision.config.show_status_effect.tooltip": "Shows the Night Vision icon in your status effect list.",
+  "screen.chrissi-nightvision.config.show_toggle_message": "Show Toggle Message",
+  "screen.chrissi-nightvision.config.show_toggle_message.tooltip": "Shows an on-screen message whenever you toggle Night Vision.",
+  "screen.chrissi-nightvision.config.persist_state": "Persist State",
+  "screen.chrissi-nightvision.config.persist_state.tooltip": "Remembers whether Night Vision was on the next time you launch the game.",
+  "screen.chrissi-nightvision.config.sound_volume": "Sound Volume: %s%%",
+  "screen.chrissi-nightvision.config.sound_volume.tooltip": "Volume of the toggle sound. Only applies when Play Sound is on."
 }

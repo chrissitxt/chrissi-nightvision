@@ -41,30 +41,25 @@ public class NightVisionClient implements ClientModInitializer {
 
         // main tick loop - maintains effect and handles keybind
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null) return;
+            if (client.player == null) {
+                NightVisionHandler.resetTracking();
+                return;
+            }
 
             // ensure effect stays active when enabled
             if (isEnabled && !client.player.hasEffect(MobEffects.NIGHT_VISION)) {
                 NightVisionHandler.setNightVision(client, true);
             }
 
-            // remove effect if disabled but somehow still present
-            if (!isEnabled && client.player.hasEffect(MobEffects.NIGHT_VISION)) {
-                client.player.removeEffect(MobEffects.NIGHT_VISION);
+            // only remove effect if it was applied by this mod
+            if (!isEnabled && NightVisionHandler.isAppliedByMod()) {
+                NightVisionHandler.setNightVision(client, false);
             }
 
             // optional: reset on death
             if (client.player.isDeadOrDying() && isEnabled && config.resetOnDeath) {
                 isEnabled = false;
-            }
-
-            // optional: auto-toggle based on in-game time
-            if (config.autoToggleByTime && client.level != null) {
-                long timeOfDay = client.level.getOverworldClockTime() % 24000L;
-                boolean isNight = timeOfDay >= 13000L && timeOfDay < 23000L;
-                if (isNight != isEnabled) {
-                    toggleNightVision(client);
-                }
+                NightVisionHandler.setNightVision(client, false);
             }
 
             // handle keybind press
@@ -86,6 +81,12 @@ public class NightVisionClient implements ClientModInitializer {
         return instance;
     }
 
+    public void refreshNightVision(Minecraft client) {
+        if (isEnabled) {
+            NightVisionHandler.refresh(client);
+        }
+    }
+
     private void toggleNightVision(Minecraft client) {
         isEnabled = !isEnabled;
         NightVisionHandler.setNightVision(client, isEnabled);
@@ -101,10 +102,11 @@ public class NightVisionClient implements ClientModInitializer {
 
         // optional: show toggle message in actionbar
         if (config.showToggleMessage && client.player != null) {
-            Component statusText = Component.literal(isEnabled ? "ON" : "OFF")
-                    .withColor(isEnabled ? COLOR_GREEN : COLOR_RED);
+            Component statusText = Component.translatable(
+                    isEnabled ? "message.chrissi-nightvision.on" : "message.chrissi-nightvision.off"
+            ).withColor(isEnabled ? COLOR_GREEN : COLOR_RED);
 
-            Component message = Component.literal("Night Vision: ").append(statusText);
+            Component message = Component.translatable("message.chrissi-nightvision.toggle", statusText);
 
             client.gui.hud.setOverlayMessage(message, false);
         }
